@@ -1,5 +1,5 @@
 ---
-title: clerk-storefront-integrations
+title: Storefront integrations across four platforms
 year: 2024
 summary: Search and recommendation components landed into merchant storefronts across four commerce platforms, on themes I had never seen before.
 tags: [Liquid, JavaScript, PHP]
@@ -8,19 +8,22 @@ featured: true
 order: 1
 
 lede: Three years installing the same product into storefronts that were never the same twice. The interesting part was never the component — it was everything already in the page.
+company: Clerk.io
 role: Integration specialist — scoping, build, merchant debugging
 team: '[TODO: team shape, or delete this line]'
 timeline: 2022 – 2025
 stack: [Liquid, JavaScript, PHP, Smarty, Vue 3]
 status: Shipped, in production
 
+metric: '4 platforms · [N] stores'
+
 measurement: '[TODO: how you know these numbers — dashboard, ticket export, your own count]'
 results:
-  - label: STOREFRONTS SHIPPED
+  - label: Storefronts shipped
     value: '[TODO]'
-  - label: PLATFORMS
+  - label: Commerce platforms
     value: '4'
-  - label: MEDIAN TIME TO LIVE
+  - label: Median time to live
     value: '[TODO]'
     before: '[TODO]'
 ---

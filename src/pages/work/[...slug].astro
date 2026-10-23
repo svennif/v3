@@ -1,20 +1,22 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
 import CaseStudy from '../../layouts/CaseStudy.astro';
+import { getWork } from '../../lib/work';
 
 export async function getStaticPaths() {
-  const entries = (await getCollection('work')).sort((a, b) => b.data.year - a.data.year || b.data.order - a.data.order);
+  // Internal work is listed on the index but has no public page.
+  const entries = (await getWork()).filter((e) => !e.data.internal);
 
   return entries.map((entry, i) => ({
     params: { slug: entry.id },
-    props: { entry, prev: entries[i - 1], next: entries[i + 1] },
+    props: { entry, next: entries[(i + 1) % entries.length] },
   }));
 }
 
-const { entry, prev, next } = Astro.props;
-const { Content } = await render(entry);
+const { entry, next } = Astro.props;
+const { Content, headings } = await render(entry);
 ---
 
-<CaseStudy entry={entry} prev={prev} next={next}>
+<CaseStudy entry={entry} headings={headings} next={next.id === entry.id ? undefined : next}>
   <Content />
 </CaseStudy>

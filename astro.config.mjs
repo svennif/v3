@@ -7,6 +7,15 @@ export default defineConfig({
   integrations: [sitemap()],
   fonts: [
     {
+      provider: fontProviders.google(),
+      name: "Schibsted Grotesk",
+      cssVariable: "--font-schibsted-grotesk",
+      fallbacks: ["system-ui", "sans-serif"],
+      weights: [400, 500, 600, 700],
+      styles: ["normal"],
+      display: "swap",
+    },
+    {
       provider: fontProviders.local(),
       name: "JetBrains Mono",
       cssVariable: "--font-jetbrains-mono",
@@ -26,8 +35,8 @@ export default defineConfig({
   markdown: {
     shikiConfig: {
       theme: {
-        light: "catppuccin-latte",
-        dark: "catppuccin-macchiato",
+        light: "github-light",
+        dark: "github-dark",
       },
     },
   },

@@ -1,0 +1,38 @@
+---
+import { workContext, type WorkEntry } from '../lib/work';
+
+interface Props {
+  entry: WorkEntry;
+}
+
+const { entry } = Astro.props;
+const d = entry.data;
+
+// Entries without results yet render as a dashed draft card.
+const results = d.results?.slice(0, 2) ?? [];
+const Tag = d.internal ? 'div' : 'a';
+---
+
+<Tag class:list={['work-card', { 'work-card--draft': results.length === 0 }]} href={d.internal ? undefined : `/work/${entry.id}/`}>
+  <span class="work-card--meta"><span>{workContext(entry)}</span><span>{d.status}</span></span>
+  <span class="work-card--title">{d.title}</span>
+  <span class="work-card--summary">{d.summary}</span>
+  {
+    results.length > 0 ? (
+      <span class="work-card--results">
+        {results.map((r) => (
+          <span>
+            <span class="work-card--value">{r.value}</span>
+            <span class="work-card--label">
+              {r.label}
+              {r.before && ` · was ${r.before}`}
+            </span>
+          </span>
+        ))}
+      </span>
+    ) : (
+      <span class="work-card--note">Case study with real numbers once it ships.</span>
+    )
+  }
+  <span class="work-card--stack meta">{d.stack.join(' · ')}</span>
+</Tag>

@@ -15,15 +15,21 @@ const work = defineCollection({
     internal: z.boolean().default(false),
     archived: z.boolean().default(false),
     featured: z.boolean().default(false),
+    // groups the entry under "Now" on the work index
+    ongoing: z.boolean().default(false),
     order: z.number().default(0),
 
     // case-study header
     lede: z.string(),
+    company: z.string().optional(),
     role: z.string(),
     team: z.string().optional(),
     timeline: z.string(),
     stack: z.array(z.string()),
     status: z.string(),
+
+    // one-line outcome on the work index
+    metric: z.string().optional(),
 
     // results strip
     measurement: z.string().optional(),

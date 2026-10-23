@@ -9,9 +9,12 @@ interface Props {
   description: string;
   image?: string;
   robots?: string;
+  footer?: 'home' | 'default' | 'minimal';
+  footerHeading?: string;
+  mainClass?: string;
 }
 
-const { title, description, image = '/assets/images/og-default.jpg', robots = 'index, follow' } = Astro.props;
+const { title, description, image = '/assets/images/og-default.jpg', robots = 'index, follow', footer, footerHeading, mainClass } = Astro.props;
 
 const baseUrl = Astro.site ?? Astro.url.origin;
 
@@ -43,36 +46,14 @@ const structuredData = {
 ---
 
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#24273a" />
-    <Font cssVariable="--font-jetbrains-mono" preload={[{ weight: 400 }]} />
-
-    <script is:inline>
-      (() => {
-        let preference = 'dark';
-
-        try {
-          const storedPreference = localStorage.getItem('theme');
-
-          if (storedPreference === 'light' || storedPreference === 'system') {
-            preference = storedPreference;
-          }
-        } catch {
-          // Keep dark mode as the default if storage is unavailable.
-        }
-
-        const theme = preference === 'system' ? (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark') : preference;
-
-        document.documentElement.dataset.themePreference = preference;
-        document.documentElement.dataset.theme = theme;
-
-        const themeColor = document.querySelector('meta[name="theme-color"]');
-        themeColor?.setAttribute('content', theme === 'dark' ? '#24273a' : '#eff1f5');
-      })();
-    </script>
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f1115" />
+    <Font cssVariable="--font-schibsted-grotesk" preload={[{ weight: 400 }, { weight: 700 }]} />
+    <Font cssVariable="--font-jetbrains-mono" />
 
     <title>{title}</title>
 
@@ -109,10 +90,10 @@ const structuredData = {
 
     <Header />
 
-    <main class="container" id="main-content">
+    <main id="main-content" class={mainClass}>
       <slot />
     </main>
 
-    <Footer />
+    <Footer variant={footer ?? (isHomepage ? 'home' : 'default')} heading={footerHeading} />
   </body>
 </html>

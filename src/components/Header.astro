@@ -1,98 +1,100 @@
 ---
+import { links } from '../data/site';
+
 const currentPath = Astro.url.pathname;
 ---
 
 <header class="site-header">
-  <a class="site-logo" href="/">svenni.dev</a>
-  <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
-    <span data-menu-label>menu</span>
-  </button>
-  <button class="menu-backdrop" type="button" tabindex="-1" aria-label="Close menu"></button>
-  <div class="site-header--menu" id="site-menu">
-    <nav class="header-nav">
-      <ul>
-        <li>
-          <a href="/" class="header-nav--link" aria-current={currentPath === '/' ? 'page' : undefined}>index</a>
-        </li>
-        <li>
-          <a href="/work/" class="header-nav--link" aria-current={currentPath.startsWith('/work/') ? 'page' : undefined}>work</a>
-        </li>
-        <li>
-          <a href="/about/" class="header-nav--link" aria-current={currentPath.startsWith('/about/') ? 'page' : undefined}>about</a>
-        </li>
-      </ul>
-    </nav>
-    <div class="theme-picker">
-      <button class="theme-toggle" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="theme-menu"> macchiato </button>
-      <div class="theme-menu" id="theme-menu" role="menu" hidden>
-        <button class="theme-menu--button" type="button" role="menuitemradio" aria-checked="true" data-theme-value="dark">macchiato</button>
-        <button class="theme-menu--button" type="button" role="menuitemradio" aria-checked="false" data-theme-value="light">latte</button>
-        <button class="theme-menu--button" type="button" role="menuitemradio" aria-checked="false" data-theme-value="system">system</button>
+  <div class="container site-header--inner">
+    <a class="site-logo" href="/">Sven Ingar Frantzen</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
+      <span data-menu-label>Menu</span>
+      <svg data-icon="open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16"></path><path d="M4 16h16"></path></svg>
+      <svg data-icon="close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg>
+    </button>
+    <div class="site-menu" id="site-menu">
+      <nav aria-label="Main">
+        <ul class="site-nav list-reset">
+          <li class="site-nav--home">
+            <a href="/" class="site-nav--link" aria-current={currentPath === '/' ? 'page' : undefined}>Home</a>
+          </li>
+          <li>
+            <a href="/work/" class="site-nav--link" aria-current={currentPath.startsWith('/work/') ? 'page' : undefined}>Work</a>
+          </li>
+          <li>
+            <a href="/about/" class="site-nav--link" aria-current={currentPath.startsWith('/about/') ? 'page' : undefined}>About</a>
+          </li>
+          <li class="site-nav--cv">
+            <a href={links.cv} class="cv-button">CV <span>PDF</span></a>
+          </li>
+        </ul>
+      </nav>
+      <div class="site-menu--actions">
+        <a class="button button--primary" href={links.cv}>Download CV</a>
+        <a class="button button--secondary" href={links.email}>Email me</a>
+        <div class="site-menu--social">
+          <a class="text-link" href={links.github}>GitHub ↗</a>
+          <a class="text-link" href={links.linkedin}>LinkedIn ↗</a>
+        </div>
       </div>
     </div>
   </div>
 </header>
 
 <script>
-  const mobileMenuToggle = document.querySelector<HTMLButtonElement>('.mobile-menu-toggle');
-  const mobileMenuLabel = mobileMenuToggle?.querySelector<HTMLElement>('[data-menu-label]');
-  const mobileMenuPanel = document.querySelector<HTMLElement>('#site-menu');
-  const mobileMenuBackdrop = document.querySelector<HTMLButtonElement>('.menu-backdrop');
+  const menuToggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const menuLabel = menuToggle?.querySelector<HTMLElement>('[data-menu-label]');
+  const menuPanel = document.querySelector<HTMLElement>('#site-menu');
   const desktopMenu = window.matchMedia('(min-width: 48rem)');
 
-  const setMobileMenu = (open: boolean, restoreFocus = false) => {
-    if (!mobileMenuToggle || !mobileMenuPanel) return;
+  const setMenu = (open: boolean, restoreFocus = false) => {
+    if (!menuToggle || !menuPanel) return;
 
     const shouldOpen = open && !desktopMenu.matches;
 
-    mobileMenuToggle.setAttribute('aria-expanded', String(shouldOpen));
-    mobileMenuToggle.setAttribute('aria-label', shouldOpen ? 'Close menu' : 'Open menu');
-    mobileMenuPanel.dataset.open = String(shouldOpen);
+    menuToggle.setAttribute('aria-expanded', String(shouldOpen));
+    menuPanel.dataset.open = String(shouldOpen);
     document.body.classList.toggle('menu-open', shouldOpen);
 
-    if (mobileMenuLabel) {
-      mobileMenuLabel.textContent = shouldOpen ? 'close' : 'menu';
+    if (menuLabel) {
+      menuLabel.textContent = shouldOpen ? 'Close' : 'Menu';
     }
 
     if (desktopMenu.matches) {
-      mobileMenuPanel.inert = false;
-      mobileMenuPanel.removeAttribute('aria-hidden');
+      menuPanel.inert = false;
+      menuPanel.removeAttribute('aria-hidden');
     } else {
-      mobileMenuPanel.inert = !shouldOpen;
-      mobileMenuPanel.setAttribute('aria-hidden', String(!shouldOpen));
+      menuPanel.inert = !shouldOpen;
+      menuPanel.setAttribute('aria-hidden', String(!shouldOpen));
     }
 
     if (shouldOpen) {
-      requestAnimationFrame(() => mobileMenuPanel.querySelector<HTMLAnchorElement>('a')?.focus());
+      requestAnimationFrame(() => menuPanel.querySelector<HTMLAnchorElement>('a')?.focus());
     } else if (restoreFocus) {
-      mobileMenuToggle.focus();
+      menuToggle.focus();
     }
   };
 
-  mobileMenuToggle?.addEventListener('click', () => {
-    setMobileMenu(mobileMenuToggle.getAttribute('aria-expanded') !== 'true', true);
+  menuToggle?.addEventListener('click', () => {
+    setMenu(menuToggle.getAttribute('aria-expanded') !== 'true', true);
   });
 
-  mobileMenuBackdrop?.addEventListener('click', () => setMobileMenu(false, true));
-
-  mobileMenuPanel?.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => setMobileMenu(false));
+  menuPanel?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => setMenu(false));
   });
 
   document.addEventListener('keydown', (event) => {
-    if (mobileMenuToggle?.getAttribute('aria-expanded') !== 'true' || !mobileMenuPanel) return;
+    if (menuToggle?.getAttribute('aria-expanded') !== 'true' || !menuPanel) return;
 
     if (event.key === 'Escape') {
-      if (mobileMenuPanel.querySelector('.theme-menu:not([hidden])')) return;
-
       event.preventDefault();
-      setMobileMenu(false, true);
+      setMenu(false, true);
       return;
     }
 
     if (event.key !== 'Tab') return;
 
-    const focusableElements = [mobileMenuToggle, ...Array.from(mobileMenuPanel.querySelectorAll<HTMLElement>('a, button, [tabindex]:not([tabindex="-1"])')).filter((element) => !element.closest('[hidden]') && !element.hasAttribute('disabled'))];
+    const focusableElements = [menuToggle, ...Array.from(menuPanel.querySelectorAll<HTMLElement>('a, button'))].filter((element) => element.offsetParent !== null);
     const firstElement = focusableElements[0];
     const lastElement = focusableElements.at(-1);
 
@@ -105,98 +107,6 @@ const currentPath = Astro.url.pathname;
     }
   });
 
-  desktopMenu.addEventListener('change', () => setMobileMenu(false));
-  setMobileMenu(false);
-</script>
-
-<script>
-  type Theme = 'dark' | 'light';
-  type ThemePreference = Theme | 'system';
-
-  const themeLabels: Record<ThemePreference, string> = {
-    dark: 'macchiato',
-    light: 'latte',
-    system: 'system',
-  };
-
-  const themePicker = document.querySelector<HTMLElement>('.theme-picker');
-  const themeToggle = document.querySelector<HTMLButtonElement>('.theme-toggle');
-  const themeMenu = document.querySelector<HTMLElement>('.theme-menu');
-  const themeOptions = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-theme-value]'));
-  const systemTheme = window.matchMedia('(prefers-color-scheme: light)');
-
-  const resolveTheme = (preference: ThemePreference): Theme => (preference === 'system' ? (systemTheme.matches ? 'light' : 'dark') : preference);
-
-  const setPreference = (preference: ThemePreference) => {
-    const theme = resolveTheme(preference);
-
-    document.documentElement.dataset.themePreference = preference;
-    document.documentElement.dataset.theme = theme;
-
-    if (themeToggle) {
-      themeToggle.textContent = themeLabels[preference];
-    }
-
-    themeOptions.forEach((option) => {
-      option.setAttribute('aria-checked', String(option.dataset.themeValue === preference));
-    });
-
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#24273a' : '#eff1f5');
-  };
-
-  const closeMenu = () => {
-    if (themeMenu && themeToggle) {
-      themeMenu.hidden = true;
-      themeToggle.setAttribute('aria-expanded', 'false');
-    }
-  };
-
-  const initialPreference = document.documentElement.dataset.themePreference;
-  setPreference(initialPreference === 'light' || initialPreference === 'system' ? initialPreference : 'dark');
-
-  themeToggle?.addEventListener('click', () => {
-    if (!themeMenu) return;
-
-    const willOpen = themeMenu.hidden;
-    themeMenu.hidden = !willOpen;
-    themeToggle.setAttribute('aria-expanded', String(willOpen));
-
-    if (willOpen) {
-      themeOptions.find((option) => option.getAttribute('aria-checked') === 'true')?.focus();
-    }
-  });
-
-  themeOptions.forEach((option) => {
-    option.addEventListener('click', () => {
-      const preference = option.dataset.themeValue as ThemePreference;
-      setPreference(preference);
-      closeMenu();
-      themeToggle?.focus();
-
-      try {
-        localStorage.setItem('theme', preference);
-      } catch {
-        // The selected theme still works for this page if storage is unavailable.
-      }
-    });
-  });
-
-  document.addEventListener('click', (event) => {
-    if (!themePicker?.contains(event.target as Node)) {
-      closeMenu();
-    }
-  });
-
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && !themeMenu?.hidden) {
-      closeMenu();
-      themeToggle?.focus();
-    }
-  });
-
-  systemTheme.addEventListener('change', () => {
-    if (document.documentElement.dataset.themePreference === 'system') {
-      setPreference('system');
-    }
-  });
+  desktopMenu.addEventListener('change', () => setMenu(false));
+  setMenu(false);
 </script>

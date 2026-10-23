@@ -1,16 +1,88 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { experience, links } from '../data/site';
 
 const title = 'About — Sven Ingar Frantzen';
-const description =
-  'Norwegian developer in Copenhagen, working in commerce since 2021. How I work, and what I have shipped.';
+const description = 'Norwegian developer in Copenhagen, working in commerce since 2021. How I work, and what I have shipped.';
 
-const prompt = 'sif@copenhagen:~$ cat about.md';
+const lookingFor = [
+  ['Role', '[Frontend / Shopify developer — mid or senior]'],
+  ['Where', '[Copenhagen, hybrid — or remote within EU]'],
+  ['Kind of team', '[Product or brand team that ships to real customers]'],
+  ['Available', '[Notice period]'],
+];
+
+const principles = [
+  ["Start with what's already in the page", '[Why reading the existing theme first beats rewriting it — one or two sentences.]'],
+  ['Measure before and after', '[How you baseline and prove a change — field data, not a single Lighthouse run.]'],
+  ['Accessible by default', '[What that means in practice — keyboard, focus, semantics before ARIA.]'],
+];
 ---
 
 <BaseLayout title={title} description={description}>
-  <section class="hero">
-    <p class="hero-whoami terminal-prompt" style={`--typing-steps:${prompt.length}`}>{prompt}</p>
-    <h1 class="hero-name">about</h1>
+  <section class="container about-hero">
+    <div class="split--main">
+      <h1 class="page-title">About</h1>
+      <p class="about-intro">Norwegian developer in Copenhagen, working in commerce since 2021.</p>
+      <div class="about-body">
+        <p>I like the unglamorous end of frontend: making a theme someone else wrote fast, accessible and easy to change — without breaking the merchant's Friday.</p>
+        <p>[How you got here — UiB, the first commerce role, why you stayed in commerce. Two or three sentences, in your own voice.]</p>
+        <p>Right now I'm going deeper on CS fundamentals by building things from first principles — a notes app, a Shopify app — rather than from tutorials.</p>
+      </div>
+    </div>
+    <figure class="portrait">
+      <img src="/assets/images/sven-ingar-frantzen.avif" alt="Portrait of Sven Ingar Frantzen" width="2744" height="2935" />
+    </figure>
+  </section>
+
+  <section class="container section" aria-labelledby="looking-h">
+    <div class="panel split">
+      <div class="split--aside">
+        <h2 id="looking-h">What I'm looking for</h2>
+        <a class="button button--primary" href={links.email}>Email me</a>
+      </div>
+      <dl class="split--main facts">
+        {
+          lookingFor.map(([label, value]) => (
+            <div>
+              <dt class="label">{label}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="how-h">
+    <h2 class="section-title" id="how-h">How I work</h2>
+    <ol class="principles list-reset">
+      {
+        principles.map(([heading, body], i) => (
+          <li>
+            <p class="meta">{String(i + 1).padStart(2, '0')}</p>
+            <h3>{heading}</h3>
+            <p>{body}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="container section section--last split" aria-labelledby="exp-h">
+    <div class="split--aside">
+      <h2 class="section-title" id="exp-h">Experience</h2>
+      <a class="arrow-link" href={links.cv}>Full CV (PDF) →</a>
+    </div>
+    <ol class="split--main timeline timeline--compact list-reset">
+      {
+        experience.map((item) => (
+          <li>
+            <h3>{item.title}</h3>
+            <p class="meta">{item.period}</p>
+          </li>
+        ))
+      }
+    </ol>
   </section>
 </BaseLayout>
