@@ -1,13 +1,9 @@
 // Contact links used by the header, footer and page CTAs.
 export const links = {
   email: 'mailto:me@svenni.dev',
-  cv: '#', // [TODO: add the PDF to public/]
   github: 'https://github.com/svennif',
   linkedin: 'https://www.linkedin.com/in/sven-ingar-frantzen-45bb26161/',
 };
-
-// Shows the "Open to roles" pill on the homepage.
-export const available = true;
 
 export interface ExperienceItem {
   period: string;
@@ -27,12 +23,16 @@ export const experience: ExperienceItem[] = [
     summary: 'Scoped, built and debugged search and recommendation installs on merchant storefronts across four commerce platforms.',
   },
   {
-    period: '2021 — [2022]',
-    title: '[Role] · [Company]',
-    summary: '[First commerce role — one line.]',
+    period: '2022',
+    title: 'IT Consultant · FRONT Software',
+    summary: 'Project management, customer service and UX design for Ageto, a digital platform for internal control, and trained new employees on the system.',
   },
   {
-    period: '[Year]',
-    title: 'BSc Frontend Development · University of Bergen',
+    period: '2019 — 2021',
+    title: 'Higher Professional Degree, Frontend Development · Noroff',
+  },
+  {
+    period: '2015 — 2018',
+    title: 'Bachelor’s in New Media · University of Bergen',
   },
 ];

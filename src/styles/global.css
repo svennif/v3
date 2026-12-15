@@ -15,6 +15,7 @@
   --accent-hover: #1e3a8a;
   --on-accent: #ffffff;
   --ok: #16a34a;
+  --wip: #d97706;
 
   --footer-bg: #121417;
   --footer-text: #ffffff;
@@ -43,6 +44,7 @@
     --accent-hover: #a8c1ff;
     --on-accent: #0f1115;
     --ok: #4ade80;
+    --wip: #fbbf24;
 
     --footer-bg: #181b21;
     --footer-text: #eceef2;
@@ -273,6 +275,10 @@ a:hover {
   background: var(--ok);
 }
 
+.status-pill--wip::before {
+  background: var(--wip);
+}
+
 .chips {
   display: flex;
   flex-wrap: wrap;
@@ -460,35 +466,6 @@ body.menu-open {
   background: var(--accent);
 }
 
-.site-nav--cv {
-  display: none;
-}
-
-.cv-button,
-.cv-button:hover {
-  color: var(--text);
-}
-
-.cv-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 0 16px;
-  box-sizing: border-box;
-  border: 1px solid var(--text);
-  border-radius: 6px;
-  font-size: 15px;
-  font-weight: 500;
-  text-decoration: none;
-}
-
-.cv-button span {
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 12px;
-}
-
 .site-menu--actions {
   display: flex;
   flex-direction: column;
@@ -560,6 +537,10 @@ body.menu-open {
 
 .site-footer--home .actions {
   margin-top: 40px;
+}
+
+.site-footer--home .actions:first-child {
+  margin-top: 0;
 }
 
 .site-footer--meta {
@@ -1487,10 +1468,6 @@ a.work-item--head:hover h3 {
   .site-nav--home,
   .site-menu--actions {
     display: none;
-  }
-
-  .site-nav--cv {
-    display: block;
   }
 
   .site-nav--link {

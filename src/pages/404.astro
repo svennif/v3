@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { links } from '../data/site';
 
 const title = '404 — Sven Ingar Frantzen';
 const description = 'That page does not exist.';
@@ -10,11 +9,9 @@ const description = 'That page does not exist.';
   <div class="container">
     <p class="meta">Error 404</p>
     <h1 class="page-title">This page doesn't exist.</h1>
-    <p class="lead">It may have moved when the site was rebuilt. These will get you back on track:</p>
+    <p class="lead">It may have moved when the site was rebuilt. The site is a work in progress — head back to the homepage:</p>
     <div class="actions">
       <a class="button button--primary" href="/">Go to the homepage</a>
-      <a class="button button--secondary" href="/work/">See my work</a>
-      <a class="text-link" href={links.cv}>Download CV</a>
     </div>
   </div>
 </BaseLayout>
